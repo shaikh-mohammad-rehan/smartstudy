@@ -1,0 +1,6 @@
+{
+  "name": "CAMPUSNEX",
+  "description": "Login-free VTU Computer Science and AI/ML academic assistant powered by Gemini AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
