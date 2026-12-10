@@ -32,11 +32,13 @@ import {
   SubjectModule,
   Weekday,
 } from '../types/campus';
+import { SmartAnalyticsSection } from './SmartAnalyticsSection';
 import { StudentAchieversSection } from './StudentAchieversSection';
 import { StudyRemindersSection } from './StudyRemindersSection';
 import { SuccessPredictorSection } from './SuccessPredictorSection';
 
 interface HomeDashboardProps {
+  theme: 'dark' | 'light';
   goals: StudyGoal[];
   completedTaskIds: string[];
   bookmarkedTitles: Set<string>;
@@ -151,6 +153,7 @@ const FEATURE_TILES: Array<{
 ];
 
 export function HomeDashboard({
+  theme,
   goals,
   completedTaskIds,
   bookmarkedTitles,
@@ -264,6 +267,13 @@ export function HomeDashboard({
               Instant explanations from zero, 2 to 10-mark exam-structured answers, interactive MCQ quizzes, smart study reminders, and preparation readiness tracking—saved directly in your browser.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-medium">
+              <a
+                href="#smart-analytics"
+                className="text-sky-600 hover:underline dark:text-sky-400"
+              >
+                Smart Analytics
+              </a>
+              <span className="text-slate-400" aria-hidden="true">·</span>
               <a
                 href="#smart-study-reminders"
                 className="text-sky-600 hover:underline dark:text-sky-400"
@@ -792,7 +802,17 @@ export function HomeDashboard({
         onMarkMissedSession={onMarkMissedSession}
       />
 
-      {/* 2. AI Subject Passing Prediction: My Success Predictor */}
+      {/* 2. Smart Analytics & Data Visualization */}
+      <SmartAnalyticsSection
+        theme={theme}
+        sessionLogs={sessionLogs}
+        subjectActivity={subjectActivity}
+        completedTaskIds={completedTaskIds}
+        onLaunchQuiz={onLaunchQuiz}
+        onLaunchTool={onLaunchTool}
+      />
+
+      {/* 3. AI Subject Passing Prediction: My Success Predictor */}
       <SuccessPredictorSection
         subjectActivity={subjectActivity}
         completedTaskIds={completedTaskIds}
@@ -803,7 +823,7 @@ export function HomeDashboard({
         onLaunchQuiz={onLaunchQuiz}
       />
 
-      {/* 3. CAMPUSNEX Student Achievers */}
+      {/* 4. CAMPUSNEX Student Achievers */}
       <StudentAchieversSection
         submittedAchieverIds={submittedAchieverIds}
         onRecordSubmittedId={onRecordSubmittedAchieverId}

@@ -977,6 +977,7 @@ export default function App() {
 
             {activeView === 'dashboard' && (
               <HomeDashboard
+                theme={localState.theme}
                 goals={localState.goals}
                 completedTaskIds={localState.completedTaskIds}
                 bookmarkedTitles={bookmarkedTitles}
